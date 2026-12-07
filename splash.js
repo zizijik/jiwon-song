@@ -87,14 +87,14 @@
   }
 
   function resize() {
-    // 휴대폰 주소창이 오르내릴 때(높이만 줄어듦)는 다시 그리지 않음
-    if (innerWidth === width && innerHeight <= height) return;
-    width = innerWidth;
-    height = innerHeight;
+    // 캔버스의 CSS 크기를 그대로 사용. 크기가 같으면(주소창만 움직이면) 다시 그리지 않음
+    const nextWidth = canvas.clientWidth, nextHeight = canvas.clientHeight;
+    if (nextWidth === width && nextHeight === height) return;
+    width = nextWidth;
+    height = nextHeight;
     ratio = Math.min(devicePixelRatio || 1, 2);
     canvas.width = width * ratio;
     canvas.height = height * ratio;
-    canvas.style.height = height + "px";
     paint();
     show();
   }

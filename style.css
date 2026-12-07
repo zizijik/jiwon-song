@@ -5,7 +5,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; background: var(--bg); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; background: var(--bg); }
 body { color: var(--text); font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", system-ui, sans-serif; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
 ul, ol { list-style: none; }
 a { color: inherit; text-underline-offset: 4px; }
@@ -13,7 +13,7 @@ img, svg { display: block; max-width: 100%; }
 h1, h2, h3 { line-height: 1.3; letter-spacing: -0.025em; }
 :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 
-#paint { position: fixed; top: 0; left: 0; z-index: -1; width: 100vw; pointer-events: none; }
+#paint { position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; }
 .glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .4s;
   background: radial-gradient(360px circle at var(--mx) var(--my), rgba(255,255,255,.14), transparent 70%); }
 .pointing .glow { opacity: 1; }
