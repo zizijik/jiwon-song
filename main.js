@@ -1,5 +1,5 @@
 const p = window.PROFILE;
-const content = document.getElementById("content");
+const $ = (selector) => document.querySelector(selector);
 
 function el(tag, text, className) {
   const node = document.createElement(tag);
@@ -8,47 +8,50 @@ function el(tag, text, className) {
   return node;
 }
 
-for (const key of ["name", "nameEn", "role", "headline"]) {
-  const node = document.getElementById(key);
-  if (p[key]) node.textContent = p[key];
-  else node.remove();
-}
+document.querySelectorAll("[data-p]").forEach((node) => {
+  node.textContent = p[node.dataset.p] || "";
+});
 
 if (p.photo) {
-  const photo = document.getElementById("photo");
+  const photo = $("#photo");
   photo.src = p.photo;
   photo.alt = p.name + " 사진";
   photo.hidden = false;
+} else {
+  $(".portrait").remove();
 }
 
-for (const link of p.links) {
-  const a = el("a", link.label);
-  a.href = link.url;
-  const li = el("li");
-  li.append(a);
-  document.getElementById("links").append(li);
+document.querySelectorAll(".links").forEach((list) => {
+  for (const link of p.links) {
+    const a = el("a", link.label);
+    a.href = link.url;
+    const li = el("li");
+    li.append(a);
+    list.append(li);
+  }
+});
+
+// 흐르는 키워드 띠: 끊김 없이 이어지도록 같은 묶음을 두 번 배치
+if (p.keywords.length) {
+  for (let copy = 0; copy < 2; copy++) {
+    const group = el("ul");
+    for (let i = 0; i < 3; i++) p.keywords.forEach((word) => group.append(el("li", word)));
+    $("#marquee").append(group);
+  }
+} else {
+  $(".marquee").remove();
 }
 
-function section(title, items, build) {
+function section(id, title, items, list) {
   if (!items.length) return;
-  const wrap = el("section");
-  wrap.append(el("h2", title), build(items));
-  content.append(wrap);
+  const wrap = el("section", "", "wrap");
+  wrap.id = id;
+  wrap.dataset.nav = title;
+  wrap.append(el("h2", title), list(items));
+  $("#content").append(wrap);
 }
 
-section("소개", p.about, (lines) => {
-  const box = el("div", "", "about");
-  lines.forEach((line) => box.append(el("p", line)));
-  return box;
-});
-
-section("관심 분야", p.interests, (words) => {
-  const list = el("ul", "", "chips");
-  words.forEach((word) => list.append(el("li", word)));
-  return list;
-});
-
-section("프로젝트", p.projects, (projects) => {
+section("projects", "프로젝트", p.projects, (projects) => {
   const list = el("ul", "", "projects");
   for (const project of projects) {
     const li = el("li");
@@ -60,8 +63,8 @@ section("프로젝트", p.projects, (projects) => {
     } else {
       title.textContent = project.title;
     }
-    li.append(title, el("p", project.period, "period"), el("p", project.summary));
-    if (project.tags.length) li.append(el("p", project.tags.join(", "), "tags"));
+    li.append(el("p", project.period, "period"), title, el("p", project.summary));
+    if (project.tags && project.tags.length) li.append(el("p", project.tags.join(", "), "period"));
     list.append(li);
   }
   return list;
@@ -80,5 +83,32 @@ function timeline(items) {
   return list;
 }
 
-section("학력과 경력", p.history, timeline);
-section("성과", p.achievements, timeline);
+section("history", "학력과 경력", p.history, timeline);
+section("achievements", "수상", p.achievements, (awards) => {
+  const list = el("ul", "", "projects awards");
+  for (const award of awards) {
+    const li = el("li");
+    li.append(el("p", award.period, "period"), el("h3", award.title), el("p", award.detail), el("p", award.org, "period"));
+    list.append(li);
+  }
+  return list;
+});
+
+$("#lab").href = p.lab.url;
+$("#labText").append(el("b", p.lab.fullName), el("span", p.lab.detail));
+
+const menu = [...document.querySelectorAll("[data-nav]")].map((s) => [s.id, s.dataset.nav]);
+menu.push(["contact", "연락"]);
+for (const [id, label] of menu) {
+  const a = el("a", label);
+  a.href = "#" + id;
+  $("#nav").append(a);
+}
+
+function onScroll() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $(".progress").style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  $(".top").classList.toggle("solid", scrollY > 40);
+}
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
