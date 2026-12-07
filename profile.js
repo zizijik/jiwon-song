@@ -27,6 +27,37 @@ window.PROFILE = {
     url: "https://atel-lab.github.io/",
   },
 
+  // AI 탭: GitHub에 올린 스킬, 플러그인, 앱. period 는 왼쪽에 보이는 종류입니다.
+  ai: [
+    {
+      period: { ko: "플러그인", en: "Plugin" },
+      title: "Usage-saver",
+      url: "https://github.com/zizijik/Usage-saver",
+      summary: {
+        ko: "Claude Code 사용량을 아끼는 모드입니다. 큰 파일 읽기를 한 번 막고, 대화가 길어지면 정리를 권합니다.",
+        en: "A mode that saves Claude Code usage. It stops a large file read once and suggests tidying up when a conversation grows long.",
+      },
+    },
+    {
+      period: { ko: "앱", en: "App" },
+      title: "Predator",
+      url: "https://github.com/zizijik/Predator",
+      summary: {
+        ko: "GitHub에서 Claude Code 스킬을 매주 찾아 한국어 설명과 함께 추천하고, 승인한 것만 설치합니다.",
+        en: "Searches GitHub for Claude Code skills every week, recommends them with Korean explanations and installs only what you approve.",
+      },
+    },
+    {
+      period: { ko: "웹 앱과 스킬", en: "Web app and skill" },
+      title: "Paper Reading Service",
+      url: "https://github.com/zizijik/Paper-Reading-Service",
+      summary: {
+        ko: "논문 원문과 한국어 번역을 나란히 읽으며 하이라이트하고 절별 요약을 봅니다. 번역 스킬 /paper-translate가 들어 있습니다.",
+        en: "Read a paper beside its Korean translation, highlight it and see section summaries. Includes the /paper-translate skill.",
+      },
+    },
+  ],
+
   // projects, history 는 내용을 넣으면 화면에 나타납니다.
   projects: [
     // { title: { ko: "이름", en: "Name" }, period: "2026.03 ~ 2026.12", summary: { ko: "", en: "" }, tags: ["도구"], url: "" },
@@ -37,6 +68,7 @@ window.PROFILE = {
   achievements: [
     {
       period: "2026.06.26",
+      cert: "certs/2026-06-26.jpg",
       title: { ko: "최우수상", en: "Top Excellence Prize" },
       detail: {
         ko: "다공성 금속을 통한 파라핀 열전달 성능이 향상된 패시브 쿨링 시스템",
@@ -49,6 +81,7 @@ window.PROFILE = {
     },
     {
       period: "2026.05.11",
+      cert: "certs/2026-05-11.jpg",
       title: { ko: "금상", en: "Gold Prize" },
       detail: {
         ko: "다공성 금속을 통한 파라핀 열전달 성능이 향상된 패시브 쿨링 시스템",
@@ -60,19 +93,21 @@ window.PROFILE = {
       },
     },
     {
-      period: "2025.06",
-      title: { ko: "우수상", en: "Excellence Prize" },
-      detail: { ko: "파라핀을 이용한 다공성 패시브 냉각 솔루션", en: "Porous passive cooling solution using paraffin" },
+      period: "2025.06.20",
+      cert: "certs/2025-06-20.jpg",
+      title: { ko: "최우수상", en: "Top Excellence Prize" },
+      detail: { ko: "파라핀을 이용한 다공성 패시브 쿨링 솔루션", en: "Porous passive cooling solution using paraffin" },
       org: {
-        ko: "한국전기전자재료학회",
-        en: "The Korean Institute of Electrical and Electronic Material Engineers (KIEEME)",
+        ko: "반도체특성화대학 캡스톤디자인 경진대회, 한국전기전자재료학회",
+        en: "Semiconductor Specialized University Capstone Design Competition, The Korean Institute of Electrical and Electronic Material Engineers (KIEEME)",
       },
     },
     {
-      period: "2025.05",
+      period: "2025.05.26",
+      cert: "certs/2025-05-26.jpg",
       title: { ko: "동상", en: "Bronze Prize" },
-      detail: { ko: "파라핀을 이용한 다공성 패시브 냉각 솔루션", en: "Porous passive cooling solution using paraffin" },
-      org: { ko: "교내 경진대회", en: "University contest" },
+      detail: { ko: "파라핀을 이용한 다공성 패시브 쿨링 솔루션", en: "Porous passive cooling solution using paraffin" },
+      org: { ko: "동반성장 SeMI 경진대회", en: "Shared Growth SeMI Competition" },
     },
   ],
 };

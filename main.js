@@ -57,6 +57,21 @@ function rows(items) {
     for (const text of [item.summary, item.detail]) if (text) body.append(el("p", text));
     const small = item.org || (item.tags || []).join(", ");
     if (small) body.append(el("p", small, "sub"));
+    if (item.cert) {
+      const a = el("a", "", "cert");
+      a.href = item.cert;
+      a.target = "_blank";
+      a.rel = "noopener";
+      const img = el("img");
+      img.src = item.cert;
+      img.alt = "";
+      img.loading = "lazy";
+      const label = el("span", { ko: "", en: "" });
+      label.children[0].textContent = "상장 크게 보기";
+      label.children[1].textContent = "View certificate";
+      a.append(img, label);
+      body.append(a);
+    }
     const li = el("li");
     li.append(el("span", item.period, "sub"), body);
     list.append(li);
@@ -71,6 +86,7 @@ $(".hero .links").replaceWith(linkList());
 
 if (p.projects.length) section("projects", { ko: "프로젝트", en: "Projects" }, [rows(p.projects)]);
 if (p.achievements.length) section("achievements", { ko: "수상", en: "Awards" }, [rows(p.achievements)]);
+if (p.ai.length) section("ai", "AI", [rows(p.ai)]);
 if (p.history.length) section("history", { ko: "학력과 경력", en: "Education & Experience" }, [rows(p.history)]);
 
 // 소개: 사진은 첫 화면이 아니라 여기에 배치

@@ -72,6 +72,10 @@ figcaption { margin-top: .75rem; font-size: .8rem; color: var(--muted); }
 .rows h3 { font-size: 1.35rem; color: #fff; }
 .sub { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
 
+.cert { display: inline-flex; flex-direction: column; gap: .4rem; margin-top: 1rem; font-size: .85rem; color: var(--green); }
+.cert img { width: 8.5rem; aspect-ratio: 5 / 7; object-fit: contain; background: #fff; border-radius: .35rem; border: 1px solid var(--line); }
+.cert:hover img { border-color: var(--green); }
+
 .about { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; }
 .about img { width: 8.5rem; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: .5rem; border: 1px solid var(--line); }
 dl { display: grid; grid-template-columns: auto 1fr; gap: .6rem 1.5rem; flex: 1 1 18rem; }
