@@ -11,7 +11,8 @@ window.PROFILE = {
 
   links: [
     { label: "GitHub", url: "https://github.com/zizijik" },
-    // { label: "이메일", url: "mailto:주소" },
+    { label: "이메일", url: "mailto:ssss20026@gmail.com" },
+    { label: "카카오톡", url: "https://qr.kakao.com/talk/BWMy6vxblTAb3rOdlJWIgcsblaM-" },
     // { label: "CV (PDF)", url: "cv.pdf" },
   ],
 
