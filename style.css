@@ -1,0 +1,74 @@
+:root {
+  --ground: #f6f8fa;
+  --ink: #16202b;
+  --muted: #55677a;
+  --accent: #14508c;
+  --line: #d5dee7;
+  --panel: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+ul, ol { list-style: none; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.page { max-width: 62rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+
+.photo { width: 7rem; height: 7rem; object-fit: cover; border-radius: 50%; margin-bottom: 1.25rem; }
+.photo[hidden] { display: none; }
+h1 { font-size: clamp(2.75rem, 12vw, 4rem); line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; }
+.name-en, .role { color: var(--muted); }
+.role { margin-top: 0.5rem; }
+.headline { margin-top: 1rem; font-size: 1.25rem; font-weight: 600; line-height: 1.5; }
+
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.links a {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem;
+  background: var(--accent); color: #fff; border-radius: 0.5rem; text-decoration: none; font-weight: 600;
+}
+
+/* QR은 PC 화면에서만 표시 (휴대폰에서는 자기 화면을 찍을 수 없음) */
+.qr { display: none; }
+
+section { margin-top: 3rem; }
+h2 { font-size: 1.375rem; font-weight: 700; padding-bottom: 0.5rem; margin-bottom: 1.25rem; border-bottom: 2px solid var(--ink); }
+h3 { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; }
+.about p + p { margin-top: 0.75rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chips li { padding: 0.25rem 0.8rem; border: 1px solid var(--line); background: var(--panel); border-radius: 2rem; }
+
+.projects { display: grid; gap: 1rem; }
+.projects li { background: var(--panel); border: 1px solid var(--line); border-radius: 0.75rem; padding: 1.25rem; }
+.period, .tags { color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.tags { margin-top: 0.75rem; }
+
+.timeline li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+.timeline li:first-child { padding-top: 0; }
+
+.noscript { padding: 1.25rem; }
+
+@media (min-width: 56rem) {
+  .page { display: grid; grid-template-columns: 18rem 1fr; gap: 4rem; align-items: start; padding-top: 4.5rem; }
+  .intro { position: sticky; top: 2rem; }
+  main section:first-child { margin-top: 0; }
+  .qr { display: block; margin-top: 2rem; }
+  .qr img { display: block; background: #fff; border: 1px solid var(--line); border-radius: 0.5rem; }
+  .qr figcaption { margin-top: 0.5rem; font-size: 0.85rem; color: var(--muted); }
+}
+
+/* 창 높이가 낮으면 왼쪽 열이 잘리지 않도록 고정 해제 */
+@media (max-height: 46rem) {
+  .intro { position: static; }
+}
