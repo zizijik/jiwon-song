@@ -5,94 +5,74 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>송지원 | Jiwon Song</title>
   <meta name="description" content="송지원의 소개와 포트폴리오">
-  <meta name="theme-color" content="#060a10">
+  <meta name="theme-color" content="#000000">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="progress" aria-hidden="true"></div>
+  <!-- 배경: 흩뿌려진 입자 -->
+  <canvas id="paint" aria-hidden="true"></canvas>
+  <div class="glow" aria-hidden="true"></div>
+
   <header class="top">
-    <a class="brand" href="#home"><span class="ring" aria-hidden="true"></span><span data-p="nameEn"></span></a>
+    <a class="brand" href="#home" data-p="nameEn"></a>
     <nav id="nav" aria-label="바로가기"></nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="ko">KOR</button>
+      <button type="button" data-lang="en">ENG</button>
+    </div>
   </header>
 
-  <section class="hero" id="home">
-    <div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="hero-in">
-      <div class="hero-copy">
-        <p class="role" data-p="role"></p>
-        <h1 data-p="name"></h1>
-        <p class="name-en" data-p="nameEn"></p>
-        <p class="headline" data-p="headline"></p>
-        <ul class="links"></ul>
-      </div>
-      <div class="portrait"><img id="photo" alt="" hidden></div>
-    </div>
-  </section>
-
-  <div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
-
   <main id="content">
-    <section class="wrap research" id="research" data-nav="연구">
-      <div>
-        <h2>상변화물질 배터리 냉각</h2>
-        <p class="lead">배터리가 낸 열을 상변화물질이 녹으면서 잠열로 흡수해, 온도가 급하게 오르는 것을 늦추는 냉각 방식입니다.</p>
-        <ol class="steps">
-          <li><b>발열</b><span>충전하고 방전하는 동안 셀에서 열이 납니다.</span></li>
-          <li><b>흡수</b><span>PCM이 녹는점에 이르면 녹으면서 열을 저장합니다.</span></li>
-          <li><b>방출</b><span>배터리가 식으면 PCM이 다시 굳으며 열을 내놓습니다.</span></li>
-        </ol>
+    <section class="hero" id="home">
+      <h1 data-p="headline"></h1>
+      <p class="who"><strong data-p="name"></strong><span data-p="role"></span></p>
+      <ul class="links"></ul>
+    </section>
+
+    <section class="block" id="research">
+      <h2><span data-l="ko">연구</span><span data-l="en" lang="en">Research</span></h2>
+      <div class="body">
+        <h3 class="topic"><span data-l="ko">상변화물질 배터리 냉각</span><span data-l="en" lang="en">Battery cooling with phase change materials</span></h3>
+        <p class="lead">
+          <span data-l="ko">배터리가 낸 열을 상변화물질이 녹으면서 잠열로 흡수해, 온도가 급하게 오르는 것을 늦추는 냉각 방식입니다.</span>
+          <span data-l="en" lang="en">A phase change material absorbs the heat from a battery as latent heat while it melts, which slows a rapid rise in temperature.</span>
+        </p>
+        <div class="research">
+          <ol class="steps">
+            <li>
+              <b><span data-l="ko">발열</span><span data-l="en" lang="en">Heat generation</span></b>
+              <span data-l="ko">충전하고 방전하는 동안 셀에서 열이 납니다.</span><span data-l="en" lang="en">Cells generate heat while charging and discharging.</span>
+            </li>
+            <li>
+              <b><span data-l="ko">흡수</span><span data-l="en" lang="en">Absorption</span></b>
+              <span data-l="ko">PCM이 녹는점에 이르면 녹으면서 열을 저장합니다.</span><span data-l="en" lang="en">When the PCM reaches its melting point, it melts and stores the heat.</span>
+            </li>
+            <li>
+              <b><span data-l="ko">방출</span><span data-l="en" lang="en">Release</span></b>
+              <span data-l="ko">배터리가 식으면 PCM이 다시 굳으며 열을 내놓습니다.</span><span data-l="en" lang="en">As the battery cools, the PCM solidifies again and gives off the heat.</span>
+            </li>
+          </ol>
+          <figure class="diagram">
+            <svg viewBox="0 0 320 300" role="img" aria-label="배터리 셀의 열이 양옆 상변화물질로 전달되는 개념 그림">
+              <path class="pcm" d="M20 50H100V270H20ZM220 50H300V270H220Z"/>
+              <path class="core" d="M120 46H200V274H120ZM142 28H178V46H142Z"/>
+              <path class="flow" d="M120 105H60M120 160H60M120 215H60M200 105H260M200 160H260M200 215H260"/>
+              <text class="dark" x="160" y="166" data-l="ko">셀</text>
+              <text class="dark" x="160" y="166" data-l="en">Cell</text>
+              <text x="60" y="295">PCM</text>
+              <text x="260" y="295">PCM</text>
+            </svg>
+            <figcaption><span data-l="ko">원리를 나타낸 개념 그림이며 실험 데이터가 아닙니다.</span><span data-l="en" lang="en">Conceptual illustration of the principle, not experimental data.</span></figcaption>
+          </figure>
+        </div>
       </div>
-      <figure class="cell">
-        <svg viewBox="0 0 360 340" role="img" aria-label="배터리 셀의 열이 양옆 상변화물질로 전달되어 녹는 개념 그림">
-          <defs>
-            <linearGradient id="heat" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#ef4444"/>
-            </linearGradient>
-            <clipPath id="left"><rect x="30" y="50" width="90" height="250" rx="14"/></clipPath>
-            <clipPath id="right"><rect x="240" y="50" width="90" height="250" rx="14"/></clipPath>
-          </defs>
-          <g class="pcm">
-            <rect x="30" y="50" width="90" height="250" rx="14"/>
-            <rect x="240" y="50" width="90" height="250" rx="14"/>
-          </g>
-          <g clip-path="url(#left)"><rect class="melt" x="30" y="50" width="90" height="250"/></g>
-          <g clip-path="url(#right)"><rect class="melt" x="240" y="50" width="90" height="250"/></g>
-          <rect x="157" y="30" width="46" height="18" rx="5" fill="#9aa7b8"/>
-          <rect x="132" y="46" width="96" height="258" rx="16" fill="url(#heat)"/>
-          <g class="flow">
-            <path d="M132 110H92M132 180H92M132 250H92"/>
-            <path d="M228 110H268M228 180H268M228 250H268"/>
-          </g>
-          <g class="label">
-            <text x="180" y="182">셀</text>
-            <text x="75" y="325">PCM</text>
-            <text x="285" y="325">PCM</text>
-          </g>
-        </svg>
-        <figcaption>원리를 나타낸 개념 그림이며 실험 데이터가 아닙니다.</figcaption>
-      </figure>
     </section>
   </main>
 
-  <footer id="contact">
-    <div class="wrap foot">
-      <div>
-        <a class="lab" id="lab">
-          <strong aria-hidden="true"><i>A</i><i>T</i><i>E</i><i>L</i></strong>
-          <span id="labText"></span>
-        </a>
-        <ul class="links"></ul>
-      </div>
-      <figure class="qr">
-        <img src="qr.svg" alt="이 홈페이지 주소가 담긴 QR 코드" width="140" height="140">
-        <figcaption>휴대폰으로 찍으면 열립니다.</figcaption>
-      </figure>
-    </div>
-  </footer>
-
-  <noscript><p>내용을 모두 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+  <noscript><p>내용을 모두 보려면 브라우저에서 JavaScript를 켜 주세요. Please enable JavaScript.</p></noscript>
   <script src="profile.js"></script>
   <script src="main.js"></script>
+  <script src="splash.js"></script>
 </body>
 </html>

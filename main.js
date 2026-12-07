@@ -3,25 +3,25 @@ const $ = (selector) => document.querySelector(selector);
 
 function el(tag, text, className) {
   const node = document.createElement(tag);
-  if (text) node.textContent = text;
+  if (text) node.append(...both(text));
   if (className) node.className = className;
   return node;
 }
 
-document.querySelectorAll("[data-p]").forEach((node) => {
-  node.textContent = p[node.dataset.p] || "";
-});
-
-if (p.photo) {
-  const photo = $("#photo");
-  photo.src = p.photo;
-  photo.alt = p.name + " 사진";
-  photo.hidden = false;
-} else {
-  $(".portrait").remove();
+// { ko, en } 값은 두 언어를 모두 넣어 두고 CSS로 하나만 보여 줌
+function both(text) {
+  if (typeof text !== "object" || text instanceof Node) return [text];
+  return ["ko", "en"].map((lang) => {
+    const span = document.createElement("span");
+    span.dataset.l = lang;
+    span.lang = lang;
+    span.textContent = text[lang];
+    return span;
+  });
 }
 
-document.querySelectorAll(".links").forEach((list) => {
+function linkList() {
+  const list = el("ul", "", "links");
   for (const link of p.links) {
     const a = el("a", link.label);
     a.href = link.url;
@@ -29,86 +29,116 @@ document.querySelectorAll(".links").forEach((list) => {
     li.append(a);
     list.append(li);
   }
-});
-
-// 흐르는 키워드 띠: 끊김 없이 이어지도록 같은 묶음을 두 번 배치
-if (p.keywords.length) {
-  for (let copy = 0; copy < 2; copy++) {
-    const group = el("ul");
-    for (let i = 0; i < 3; i++) p.keywords.forEach((word) => group.append(el("li", word)));
-    $("#marquee").append(group);
-  }
-} else {
-  $(".marquee").remove();
+  return list;
 }
 
-function section(id, title, items, list) {
-  if (!items.length) return;
-  const wrap = el("section", "", "wrap");
+function section(id, title, content) {
+  const wrap = el("section", "", "block");
   wrap.id = id;
-  wrap.dataset.nav = title;
-  wrap.append(el("h2", title), list(items));
+  const body = el("div", "", "body");
+  body.append(...content);
+  wrap.append(el("h2", title), body);
   $("#content").append(wrap);
 }
 
-section("projects", "프로젝트", p.projects, (projects) => {
-  const list = el("ul", "", "projects");
-  for (const project of projects) {
-    const li = el("li");
-    const title = el("h3");
-    if (project.url) {
-      const a = el("a", project.title);
-      a.href = project.url;
-      title.append(a);
-    } else {
-      title.textContent = project.title;
-    }
-    li.append(el("p", project.period, "period"), title, el("p", project.summary));
-    if (project.tags && project.tags.length) li.append(el("p", project.tags.join(", "), "period"));
-    list.append(li);
-  }
-  return list;
-});
-
-function timeline(items) {
-  const list = el("ol", "", "timeline");
+function rows(items) {
+  const list = el("ol", "", "rows");
   for (const item of items) {
     const body = el("div");
-    body.append(el("h3", item.title));
-    if (item.detail) body.append(el("p", item.detail));
+    const title = el("h3");
+    if (item.url) {
+      const a = el("a", item.title);
+      a.href = item.url;
+      title.append(a);
+    } else {
+      title.append(...both(item.title));
+    }
+    body.append(title);
+    for (const text of [item.summary, item.detail]) if (text) body.append(el("p", text));
+    const small = item.org || (item.tags || []).join(", ");
+    if (small) body.append(el("p", small, "sub"));
     const li = el("li");
-    li.append(el("span", item.period, "period"), body);
+    li.append(el("span", item.period, "sub"), body);
     list.append(li);
   }
   return list;
 }
 
-section("history", "학력과 경력", p.history, timeline);
-section("achievements", "수상", p.achievements, (awards) => {
-  const list = el("ul", "", "projects awards");
-  for (const award of awards) {
-    const li = el("li");
-    li.append(el("p", award.period, "period"), el("h3", award.title), el("p", award.detail), el("p", award.org, "period"));
-    list.append(li);
-  }
-  return list;
+document.querySelectorAll("[data-p]").forEach((node) => {
+  node.replaceChildren(...both(p[node.dataset.p] || ""));
 });
+$(".hero .links").replaceWith(linkList());
 
-$("#lab").href = p.lab.url;
-$("#labText").append(el("b", p.lab.fullName), el("span", p.lab.detail));
+if (p.projects.length) section("projects", { ko: "프로젝트", en: "Projects" }, [rows(p.projects)]);
+if (p.achievements.length) section("achievements", { ko: "수상", en: "Awards" }, [rows(p.achievements)]);
+if (p.history.length) section("history", { ko: "학력과 경력", en: "Education & Experience" }, [rows(p.history)]);
 
-const menu = [...document.querySelectorAll("[data-nav]")].map((s) => [s.id, s.dataset.nav]);
-menu.push(["contact", "연락"]);
-for (const [id, label] of menu) {
-  const a = el("a", label);
-  a.href = "#" + id;
+// 소개: 사진은 첫 화면이 아니라 여기에 배치
+const about = el("div", "", "about");
+let photo;
+if (p.photo) {
+  photo = el("img");
+  photo.src = p.photo;
+  photo.loading = "lazy";
+  about.append(photo);
+}
+const facts = el("dl");
+const lab = el("a", p.lab.fullName + " (" + p.lab.name + ")");
+lab.href = p.lab.url;
+for (const [term, value] of [
+  [{ ko: "이름", en: "Name" }, { ko: p.name.ko + " (" + p.name.en + ")", en: p.name.en }],
+  [{ ko: "소속", en: "Affiliation" }, p.role],
+  [{ ko: "연구실", en: "Lab" }, lab],
+]) {
+  const dd = el("dd");
+  dd.append(...both(value));
+  facts.append(el("dt", term), dd);
+}
+about.append(facts);
+section("about", { ko: "소개", en: "About" }, [about]);
+
+const contact = el("div", "", "contact");
+const qr = el("figure", "", "qr");
+const code = el("img");
+code.src = "qr.svg";
+code.width = code.height = 132;
+qr.append(code, el("figcaption", { ko: "휴대폰으로 찍으면 열립니다.", en: "Scan with your phone to open." }));
+contact.append(linkList(), qr);
+section("contact", { ko: "연락", en: "Contact" }, [contact]);
+
+// 메뉴: 화면에 있는 구역의 제목을 그대로 사용
+for (const s of document.querySelectorAll(".block")) {
+  const a = el("a");
+  a.href = "#" + s.id;
+  a.append(...[...s.querySelector("h2").childNodes].map((node) => node.cloneNode(true)));
   $("#nav").append(a);
 }
 
-function onScroll() {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  $(".progress").style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-  $(".top").classList.toggle("solid", scrollY > 40);
+// 한글 / 영어 전환 (선택한 언어는 브라우저에 기억)
+function setLanguage(lang) {
+  const en = lang === "en";
+  document.documentElement.lang = lang;
+  document.documentElement.classList.toggle("lang-en", en);
+  document.title = en ? p.name.en + " | Portfolio" : p.name.ko + " | " + p.name.en;
+  $('meta[name="description"]').content = en ? "About and portfolio of " + p.name.en : p.name.ko + "의 소개와 포트폴리오";
+  $("#nav").setAttribute("aria-label", en ? "Sections" : "바로가기");
+  $(".diagram svg").setAttribute("aria-label", en
+    ? "Conceptual illustration of heat moving from a battery cell into phase change material on both sides"
+    : "배터리 셀의 열이 양옆 상변화물질로 전달되는 개념 그림");
+  if (photo) photo.alt = en ? "Photo of " + p.name.en : p.name.ko + " 사진";
+  code.alt = en ? "QR code for this page" : "이 홈페이지 주소가 담긴 QR 코드";
+  document.querySelectorAll(".lang button").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
+  });
 }
-addEventListener("scroll", onScroll, { passive: true });
-onScroll();
+
+document.querySelectorAll(".lang button").forEach((button) => {
+  button.addEventListener("click", () => {
+    setLanguage(button.dataset.lang);
+    try { localStorage.setItem("lang", button.dataset.lang); } catch {}
+  });
+});
+
+let saved = null;
+try { saved = localStorage.getItem("lang"); } catch {}
+setLanguage(saved === "en" ? "en" : "ko");
