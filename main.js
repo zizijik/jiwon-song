@@ -114,12 +114,19 @@ about.append(facts);
 section("about", { ko: "소개", en: "About" }, [about]);
 
 const contact = el("div", "", "contact");
-const qr = el("figure", "", "qr");
-const code = el("img");
-code.src = "qr.svg";
-code.width = code.height = 132;
-qr.append(code, el("figcaption", { ko: "휴대폰으로 찍으면 열립니다.", en: "Scan with your phone to open." }));
-contact.append(linkList(), qr);
+function qrFigure(src, caption, className) {
+  const figure = el("figure", "", className);
+  const image = el("img");
+  image.src = src;
+  image.width = image.height = 148;
+  figure.append(image, el("figcaption", caption));
+  return [figure, image];
+}
+const [kakaoQr, kakaoCode] = qrFigure("kakao-qr.svg", { ko: "카카오톡 친구 추가", en: "Add me on KakaoTalk" }, "qr");
+const [pageQr, code] = qrFigure("qr.svg", { ko: "이 홈페이지 열기", en: "Open this page" }, "qr page");
+const codes = el("div", "", "codes");
+codes.append(kakaoQr, pageQr);
+contact.append(linkList(), codes);
 section("contact", { ko: "연락", en: "Contact" }, [contact]);
 
 // 메뉴: 화면에 있는 구역의 제목을 그대로 사용
@@ -142,6 +149,7 @@ function setLanguage(lang) {
     ? "Conceptual illustration of heat moving from a battery cell into phase change material on both sides"
     : "배터리 셀의 열이 양옆 상변화물질로 전달되는 개념 그림");
   if (photo) photo.alt = en ? "Photo of " + p.name.en : p.name.ko + " 사진";
+  kakaoCode.alt = en ? "KakaoTalk friend QR code" : "카카오톡 친구 추가 QR 코드";
   code.alt = en ? "QR code for this page" : "이 홈페이지 주소가 담긴 QR 코드";
   document.querySelectorAll(".lang button").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.lang === lang));

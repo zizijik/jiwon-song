@@ -81,9 +81,11 @@ figcaption { margin-top: .75rem; font-size: .8rem; color: var(--muted); }
 dl { display: grid; grid-template-columns: auto 1fr; gap: .6rem 1.5rem; flex: 1 1 18rem; }
 dt { color: var(--muted); }
 
-.contact { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; }
+.contact { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 2rem; }
+.codes { display: flex; gap: 1.5rem; }
 .contact .links { margin-top: 0; }
-.qr { display: none; text-align: center; }
+.qr { text-align: center; }
+.qr.page { display: none; }
 .qr img { background: #fff; border-radius: .5rem; }
 
 @media (min-width: 48rem) {
@@ -91,7 +93,7 @@ dt { color: var(--muted); }
   .research { grid-template-columns: 1.2fr 1fr; }
   .rows li { grid-template-columns: 7.5rem 1fr; }
   .rows li > .sub { padding-top: .3rem; }
-  .qr { display: block; }
+  .qr.page { display: block; }
 }
 @media (max-width: 34rem) {
   .brand { display: none; }
